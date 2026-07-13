@@ -1,7 +1,7 @@
 # TOXELWAR ($TOXL)
 
 > Half man. Half war machine. — A voxel tank-man adventure across 10 worlds. Collect **GOLD**,
-> swap it for **$TOXL** at launch. **Launch: July 14, 2026, 5PM UTC.**
+> swap it for **$TOXL** 
 
 ![TOXELWAR](assets/og.png)
 
@@ -14,8 +14,6 @@ cd TANKWAR
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
-
-> Don't open `index.html` via `file://` — wallets & fonts require HTTP.
 
 ## File Structure
 
