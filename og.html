@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TOXELWAR OG</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1200px; height:630px; overflow:hidden; background:#0d0c08; font-family:'Rajdhani',sans-serif;
+         display:flex; align-items:center; justify-content:space-between; padding:0 70px; position:relative; }
+  body::before {
+    content:''; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,179,0,.05) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,179,0,.05) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+  body::after {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse at 30% 50%, rgba(255,179,0,.10), transparent 60%);
+  }
+  .left { position:relative; z-index:1; }
+  h1 { font-family:'Press Start 2P',monospace; font-size:64px; color:#ffd54f; line-height:1.3;
+       text-shadow:0 0 40px rgba(255,179,0,.4), 5px 5px 0 #000; }
+  h1 span { color:#8bc34a; }
+  .chip { display:inline-block; margin:26px 0 0; font-family:'Press Start 2P',monospace; font-size:22px;
+          color:#171204; background:linear-gradient(180deg,#ffd54f,#ffb300); padding:14px 30px; border-radius:8px;
+          box-shadow:0 6px 0 #6e4d00; }
+  .tag { margin-top:30px; font-size:28px; color:#bfae86; max-width:560px; line-height:1.5; }
+  .tag b { color:#ffd54f; }
+  .launch { margin-top:26px; font-family:'Press Start 2P',monospace; font-size:15px; color:#8bc34a; letter-spacing:2px; }
+  canvas { position:relative; z-index:1; width:430px; height:430px; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <h1>TOXEL<span>WAR</span></h1>
+    <div class="chip">$TOXL</div>
+    <div class="tag">Half man. Half war machine.<br><b>10 voxel worlds</b> • collect <b>GOLD</b> → swap <b>$TOXL</b></div>
+    <div class="launch">LAUNCH: JUL 14 2026 • 5PM UTC</div>
+  </div>
+  <canvas id="hero3d"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/hero3d.js"></script>
+</body>
+</html>

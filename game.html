@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAY — TOXELWAR ($TOXL)</title>
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#0d0c08; font-family:'Rajdhani',sans-serif; }
+  #game-canvas { display:block; width:100%; height:100%; }
+  .px { font-family:'Press Start 2P',monospace; }
+
+  /* ---------- HUD ---------- */
+  #hud { position:fixed; inset:0; pointer-events:none; z-index:10; color:#e8dcb8; }
+  .panel { background:rgba(16,14,9,.82); border:1px solid #4a4128; border-radius:8px; padding:12px 16px; }
+
+  #hud-tl { position:absolute; top:14px; left:14px; min-width:240px; }
+  #gold-row { display:flex; align-items:center; gap:10px; }
+  #gold-row .coin { width:18px; height:18px; background:#ffb300; border:2px solid #6e4d00; transform:rotate(45deg); }
+  #gold-amt { font-family:'Press Start 2P',monospace; font-size:16px; color:#ffd54f; }
+  #hp-outer { margin-top:10px; height:14px; background:#221d12; border:1px solid #4a4128; border-radius:3px; overflow:hidden; }
+  #hp-inner { height:100%; width:100%; background:linear-gradient(90deg,#7cb342,#aed581); transition:width .15s; }
+  #exit-btn { pointer-events:auto; display:inline-block; margin-top:10px; font-family:'Press Start 2P',monospace;
+              font-size:9px; color:#9c9070; text-decoration:none; letter-spacing:1px; padding:7px 10px;
+              border:1px solid #4a4128; border-radius:5px; transition:.15s; }
+  #exit-btn:hover { color:#ffd54f; border-color:#ffd54f; }
+
+  #hud-tr { position:absolute; top:14px; right:14px; text-align:right; }
+  #world-name { font-family:'Press Start 2P',monospace; font-size:13px; color:#ffd54f; }
+  #world-sub { font-size:13px; color:#9c9070; letter-spacing:2px; margin-top:6px; }
+  #wallet-chip { margin-top:8px; font-family:monospace; font-size:12px; color:#8bc34a; }
+  #wallet-chip.guest { color:#9c9070; }
+
+  #boss-bar { position:absolute; top:16px; left:50%; transform:translateX(-50%); width:min(560px,58vw); display:none; }
+  #boss-name { text-align:center; font-family:'Press Start 2P',monospace; color:#ff7043; font-size:11px; letter-spacing:2px; text-shadow:0 0 8px #000; margin-bottom:6px; }
+  #boss-hp-outer { height:16px; background:#2a1410; border:2px solid #8d4030; border-radius:3px; overflow:hidden; }
+  #boss-hp-inner { height:100%; width:100%; background:linear-gradient(90deg,#d84315,#ff7043); transition:width .1s; }
+
+  /* boss direction arrow */
+  #boss-dir { position:absolute; top:74px; left:50%; transform:translateX(-50%); display:none; text-align:center; }
+  #boss-dir .arr { font-size:26px; color:#ff7043; text-shadow:0 0 10px rgba(255,80,30,.7); display:inline-block; }
+  #boss-dir .lbl { font-family:'Press Start 2P',monospace; font-size:8px; color:#ff7043; letter-spacing:2px; margin-top:2px; }
+
+  /* world dots */
+  #world-dots { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); display:flex; gap:10px; pointer-events:auto; }
+  .wdot { width:30px; height:30px; border-radius:6px; border:1px solid #4a4128; background:rgba(16,14,9,.85);
+          display:flex; align-items:center; justify-content:center; font-family:'Press Start 2P',monospace;
+          font-size:9px; color:#6e6448; cursor:not-allowed; }
+  .wdot.unlocked { color:#e8dcb8; border-color:#8a7a48; cursor:pointer; }
+  .wdot.unlocked:hover { border-color:#ffd54f; color:#ffd54f; }
+  .wdot.current { background:#ffb300; color:#171204; border-color:#ffd54f; }
+
+  #hint { position:absolute; bottom:18px; left:16px; font-size:13px; letter-spacing:1px; color:#9c9070; }
+  #hint b { color:#e8dcb8; }
+
+  #toast { position:absolute; top:130px; left:50%; transform:translateX(-50%); font-family:'Press Start 2P',monospace;
+           font-size:12px; color:#ffd54f; text-shadow:2px 2px 0 #000; opacity:0; transition:opacity .3s; text-align:center; line-height:1.8; }
+  #banner { position:absolute; top:32%; left:50%; transform:translate(-50%,-50%); text-align:center;
+            font-family:'Press Start 2P',monospace; font-size:clamp(18px,4vw,34px); color:#ffd54f; letter-spacing:4px;
+            text-shadow:0 0 24px rgba(255,160,0,.6), 3px 3px 0 #000; opacity:0; transition:opacity .4s; white-space:nowrap; }
+  #banner small { display:block; font-size:12px; letter-spacing:3px; color:#e8dcb8; margin-top:14px; }
+  #flash { position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 40%, rgba(200,30,10,.45) 100%); opacity:0; transition:opacity .3s; }
+  #fade { position:fixed; inset:0; background:#0d0c08; opacity:0; pointer-events:none; transition:opacity .5s; z-index:30; }
+
+  /* ---------- modal (wallet + garage) ---------- */
+  #wallet-modal { position:fixed; inset:0; z-index:40; display:flex; align-items:center; justify-content:center;
+                  background:rgba(10,9,5,.72); backdrop-filter:blur(5px); transition:background .4s; }
+  #wallet-modal.garage-mode { background:rgba(10,9,5,.12); backdrop-filter:none; }
+  #wallet-box, #garage-box { width:min(430px,92vw); background:#14120b; border:2px solid #ffb300; border-radius:14px; padding:34px 32px; text-align:center; color:#e8dcb8; }
+  #wallet-box img { width:90px; image-rendering:pixelated; }
+  #wallet-box h1, #garage-box h1 { font-family:'Press Start 2P',monospace; font-size:15px; color:#ffd54f; margin:16px 0 8px; line-height:1.7; }
+  #wallet-box p, #garage-box p { color:#9c9070; font-size:15px; margin-bottom:22px; }
+  .wbtn { display:flex; align-items:center; justify-content:space-between; width:100%; margin-bottom:12px; cursor:pointer;
+          padding:15px 20px; border:1px solid #4a4128; border-radius:8px; background:#1a1810; color:#e8dcb8;
+          font-family:'Rajdhani',sans-serif; font-size:17px; font-weight:600; letter-spacing:1px; transition:.15s; }
+  .wbtn:hover { border-color:#ffb300; background:rgba(255,179,0,.08); }
+  .wbtn .tag { font-size:12px; color:#8bc34a; }
+  .wbtn .tag.na { color:#6e6448; }
+  .wbtn.guest { border-style:dashed; }
+  #wallet-err { color:#ff7043; font-size:13px; min-height:18px; margin-top:6px; }
+  #back-link { display:inline-block; margin-top:14px; color:#6e6448; font-size:13px; letter-spacing:2px; text-decoration:none; }
+  #back-link:hover { color:#ffd54f; }
+
+  /* ---------- garage ---------- */
+  #garage-box { display:none; margin-left:auto; margin-right:5vw; }
+  @media (max-width:900px){ #garage-box { margin:0 auto; } }
+  .g-label { font-family:'Press Start 2P',monospace; font-size:9px; color:#8bc34a; text-align:left; letter-spacing:2px; margin:16px 0 8px; }
+  .g-row { display:flex; flex-wrap:wrap; gap:8px; }
+  .g-opt { cursor:pointer; padding:9px 13px; border:1px solid #4a4128; border-radius:6px; background:#1a1810;
+           font-family:'Press Start 2P',monospace; font-size:8px; color:#9c9070; letter-spacing:1px; transition:.12s; }
+  .g-opt:hover { border-color:#ffd54f; color:#ffd54f; }
+  .g-opt.sel { background:#ffb300; color:#171204; border-color:#ffd54f; }
+  .g-swatch { width:34px; height:34px; border-radius:6px; border:2px solid #4a4128; cursor:pointer; transition:.12s; }
+  .g-swatch:hover { transform:scale(1.1); }
+  .g-swatch.sel { border-color:#ffd54f; box-shadow:0 0 10px rgba(255,213,79,.5); }
+  #garage-actions { display:flex; gap:10px; margin-top:24px; }
+  #garage-actions button { flex:1; cursor:pointer; font-family:'Press Start 2P',monospace; font-size:10px; padding:14px 8px;
+                           border-radius:6px; transition:.15s; }
+  #g-random { background:#1a1810; border:1px solid #8a7a48; color:#e8dcb8; }
+  #g-random:hover { border-color:#ffd54f; color:#ffd54f; }
+  #g-start { background:#ffb300; border:none; color:#171204; }
+  #g-start:hover { background:#ffd54f; box-shadow:0 0 24px rgba(255,179,0,.4); }
+  #g-name { width:100%; padding:13px 16px; background:#1a1810; border:1px solid #8a7a48; border-radius:6px;
+            color:#ffd54f; font-family:'Press Start 2P',monospace; font-size:11px; letter-spacing:2px;
+            text-transform:uppercase; outline:none; }
+  #g-name:focus { border-color:#ffd54f; box-shadow:0 0 12px rgba(255,213,79,.3); }
+
+  /* ---------- skills ---------- */
+  #skills { position:absolute; bottom:64px; right:16px; display:flex; gap:12px; pointer-events:none; }
+  .skill { position:relative; width:72px; height:72px; background:rgba(16,14,9,.85); border:2px solid #4a4128;
+           border-radius:10px; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .skill.ready { border-color:#ffb300; box-shadow:0 0 16px rgba(255,179,0,.35); }
+  .skill .ico { font-size:24px; line-height:1; }
+  .skill .key { font-family:'Press Start 2P',monospace; font-size:8px; color:#ffd54f; margin-top:6px; letter-spacing:1px; }
+  .skill .nm { font-size:10px; color:#9c9070; letter-spacing:1px; margin-top:2px; }
+  .skill .cd { position:absolute; left:0; right:0; bottom:0; background:rgba(8,7,4,.82); height:0%; transition:height .1s linear; }
+  .skill .cd-num { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+                   font-family:'Press Start 2P',monospace; font-size:16px; color:#ffd54f; text-shadow:2px 2px 0 #000; display:none; }
+
+  #ulti-flash { position:absolute; inset:0; background:radial-gradient(ellipse at center, rgba(255,213,79,.5), transparent 70%);
+                opacity:0; transition:opacity .5s; }
+
+  /* ---------- ranks ---------- */
+  #ranks-btn { pointer-events:auto; cursor:pointer; margin-top:10px; font-family:'Press Start 2P',monospace;
+               font-size:9px; color:#ffd54f; letter-spacing:1px; padding:8px 12px; background:transparent;
+               border:1px solid #8a7a48; border-radius:5px; transition:.15s; }
+  #ranks-btn:hover { border-color:#ffd54f; background:rgba(255,179,0,.1); }
+  #ranks-panel { position:fixed; inset:0; z-index:25; display:none; align-items:center; justify-content:center;
+                 background:rgba(10,9,5,.7); pointer-events:auto; }
+  #ranks-box { width:min(560px,94vw); max-height:80vh; overflow-y:auto; border-color:#ffb300; }
+  #ranks-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;
+                font-family:'Press Start 2P',monospace; font-size:12px; color:#ffd54f; letter-spacing:2px; }
+  #ranks-close { cursor:pointer; background:none; border:1px solid #4a4128; border-radius:5px; color:#9c9070;
+                 font-size:14px; padding:5px 10px; }
+  #ranks-close:hover { color:#ffd54f; border-color:#ffd54f; }
+  #ranks-body table { width:100%; border-collapse:collapse; font-size:13px; }
+  #ranks-body th { font-family:'Press Start 2P',monospace; font-size:8px; color:#8bc34a; text-align:left;
+                   padding:8px 6px; border-bottom:1px solid #4a4128; letter-spacing:1px; }
+  #ranks-body td { padding:8px 6px; border-bottom:1px solid #2a2418; color:#e8dcb8; font-family:monospace; }
+  #ranks-body tr.top3 td { color:#ffd54f; font-weight:bold; }
+  .ranks-msg { text-align:center; color:#9c9070; font-size:14px; line-height:1.8; padding:20px 8px; }
+  .ranks-total { font-family:'Press Start 2P',monospace; font-size:8px; color:#8bc34a; letter-spacing:1px;
+                 margin-bottom:12px; text-align:center; }
+
+  /* ---------- settings ---------- */
+  #settings-btn { pointer-events:auto; display:inline-block; margin-top:10px; margin-left:8px; cursor:pointer;
+                  font-family:'Press Start 2P',monospace; font-size:9px; color:#9c9070; letter-spacing:1px;
+                  padding:7px 10px; border:1px solid #4a4128; border-radius:5px; background:transparent; transition:.15s; }
+  #settings-btn:hover { color:#ffd54f; border-color:#ffd54f; }
+  #settings-panel { position:absolute; top:14px; left:270px; width:230px; display:none; pointer-events:auto; }
+  #settings-panel h2 { font-family:'Press Start 2P',monospace; font-size:10px; color:#ffd54f; letter-spacing:2px; margin-bottom:14px; }
+  .set-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:14px; letter-spacing:1px; color:#e8dcb8; }
+  .set-toggle { cursor:pointer; font-family:'Press Start 2P',monospace; font-size:9px; padding:8px 14px;
+                border-radius:5px; border:1px solid #4a4128; color:#6e6448; background:#1a1810; transition:.15s; }
+  .set-toggle.on { background:#8bc34a; color:#101804; border-color:#aed581; }
+
+  #victory { position:fixed; inset:0; z-index:35; display:none; align-items:center; justify-content:center; flex-direction:column;
+             gap:20px; background:rgba(10,9,5,.9); color:#e8dcb8; text-align:center; }
+  #victory h1 { font-family:'Press Start 2P',monospace; font-size:clamp(16px,3.4vw,30px); color:#ffd54f; line-height:1.8; }
+  #victory p { color:#9c9070; font-size:17px; max-width:520px; line-height:1.7; }
+  #victory .gold { font-family:'Press Start 2P',monospace; font-size:22px; color:#ffb300; }
+  #victory button { cursor:pointer; font-family:'Press Start 2P',monospace; font-size:12px; padding:14px 30px;
+                    background:#ffb300; border:none; border-radius:6px; color:#171204; }
+</style>
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<div id="hud">
+  <div id="hud-tl" class="panel">
+    <div id="gold-row"><div class="coin"></div><div id="gold-amt">0</div><div style="font-size:12px;color:#9c9070;letter-spacing:2px">GOLD</div></div>
+    <div id="hp-outer"><div id="hp-inner"></div></div>
+    <a id="exit-btn" href="index.html">← EXIT TO HOME</a><button id="settings-btn">⚙ SOUND</button>
+  </div>
+  <div id="settings-panel" class="panel">
+    <h2>⚙ SOUND SETTINGS</h2>
+    <div class="set-row"><span>SOUND FX</span><button class="set-toggle on" id="tgl-sfx">ON</button></div>
+    <div class="set-row"><span>MUSIC</span><button class="set-toggle on" id="tgl-music">ON</button></div>
+  </div>
+  <div id="hud-tr" class="panel">
+    <div id="world-name">WORLD 1</div>
+    <div id="world-sub">1 / 10</div>
+    <div id="wallet-chip">—</div>
+    <button id="ranks-btn">🏆 RANKS</button>
+  </div>
+  <div id="ranks-panel">
+    <div id="ranks-box" class="panel">
+      <div id="ranks-head"><span>🏆 TOP COMMANDERS</span><button id="ranks-close">✕</button></div>
+      <div id="ranks-body"></div>
+    </div>
+  </div>
+  <div id="boss-bar">
+    <div id="boss-name"></div>
+    <div id="boss-hp-outer"><div id="boss-hp-inner"></div></div>
+  </div>
+  <div id="boss-dir"><span class="arr">➤</span><div class="lbl">WARLORD</div></div>
+  <div id="world-dots"></div>
+  <div id="skills">
+    <div class="skill" id="skill-basic">
+      <div class="ico">💥</div><div class="key">SPACE</div><div class="nm">SHOOT</div>
+    </div>
+    <div class="skill ready" id="skill-ulti">
+      <div class="ico">☢️</div><div class="key">Q</div><div class="nm">NOVA</div>
+      <div class="cd" id="ulti-cd"></div>
+      <div class="cd-num" id="ulti-num"></div>
+    </div>
+    <div class="skill ready" id="skill-boost" style="display:none">
+      <div class="ico">⚡</div><div class="key" id="boost-sec">10s</div><div class="nm">BOOST</div>
+    </div>
+  </div>
+  <div id="hint"><b>WASD</b> move &nbsp;•&nbsp; <b>SPACE/CLICK</b> shoot &nbsp;•&nbsp; <b>Q</b> NOVA BLAST ulti &nbsp;•&nbsp; follow the arrow to the <b>WARLORD</b></div>
+  <div id="toast"></div>
+  <div id="banner"></div>
+  <div id="flash"></div>
+  <div id="ulti-flash"></div>
+</div>
+
+<div id="victory">
+  <h1>ALL 10 WORLDS<br>CONQUERED</h1>
+  <div class="gold" id="victory-gold"></div>
+  <p>You have conquered every WARLORD. Your GOLD is ready to swap for <b style="color:#ffd54f">$TOXL</b> at launch — Jul 14, 2026 5PM UTC.</p>
+  <button onclick="document.getElementById('victory').style.display='none'">KEEP FARMING</button>
+</div>
+
+<div id="wallet-modal">
+  <div id="wallet-box">
+    <img src="assets/logo.png" alt="TOXL">
+    <h1>TOXELWAR</h1>
+    <p>Connect a wallet — GOLD is saved &amp; swappable for <b style="color:#ffd54f">$TOXL</b> at launch.<br>Guests can play too, but GOLD is not saved.</p>
+    <button class="wbtn" data-wallet="phantom"><span>👻 &nbsp;Phantom</span><span class="tag" id="tag-phantom"></span></button>
+    <button class="wbtn" data-wallet="solflare"><span>🔥 &nbsp;Solflare</span><span class="tag" id="tag-solflare"></span></button>
+    <button class="wbtn" data-wallet="backpack"><span>🎒 &nbsp;Backpack</span><span class="tag" id="tag-backpack"></span></button>
+    <button class="wbtn guest" data-wallet="guest"><span>🎮 &nbsp;Play as Guest</span><span class="tag na">GOLD not saved</span></button>
+    <div id="wallet-err"></div>
+    <a id="back-link" href="index.html">← BACK TO HOME</a>
+  </div>
+
+  <div id="garage-box">
+    <h1>🔧 GARAGE</h1>
+    <p>Build your tank-man avatar. Accessories make yours one of a kind.</p>
+    <div class="g-label">CALLSIGN (YOUR NAME)</div>
+    <input id="g-name" maxlength="14" placeholder="TYPE YOUR NAME..." autocomplete="off">
+    <div class="g-label">TANK COLOR</div>
+    <div class="g-row" id="g-colors"></div>
+    <div class="g-label">HELMET</div>
+    <div class="g-row" id="g-helmets"></div>
+    <div class="g-label">ACCESSORY</div>
+    <div class="g-row" id="g-accs"></div>
+    <div id="garage-actions">
+      <button id="g-random">🎲 RANDOM</button>
+      <button id="g-start">DEPLOY ▶</button>
+    </div>
+  </div>
+</div>
+
+<div id="fade"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

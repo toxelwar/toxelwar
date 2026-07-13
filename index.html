@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOXELWAR — $TOXL | Collect GOLD. Conquer 10 Worlds.</title>
+<meta name="description" content="TOXELWAR ($TOXL) — a voxel tank-man adventure across 10 worlds. Collect GOLD, defeat warlords, swap GOLD for $TOXL at launch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TOXELWAR — $TOXL">
+<meta property="og:description" content="Half man. Half war machine. Roam 10 voxel worlds, crush the warlords, stack GOLD — swap for $TOXL at launch, Jul 14 2026 5PM UTC.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TOXELWAR — $TOXL">
+<meta name="twitter:description" content="Voxel tank-man adventure. 10 worlds. Collect GOLD → swap $TOXL at launch.">
+<meta name="twitter:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0c08;
+  --bg2: #14120b;
+  --panel: #1a1810;
+  --line: #3a341f;
+  --gold: #ffb300;
+  --gold2: #ffd54f;
+  --green: #8bc34a;
+  --txt: #e8dcb8;
+  --dim: #9c9070;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--txt); font-family:'Rajdhani',sans-serif; font-size:18px; overflow-x:hidden; }
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:linear-gradient(rgba(255,179,0,.03) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,179,0,.03) 1px, transparent 1px);
+  background-size:44px 44px;
+}
+.px { font-family:'Press Start 2P',monospace; }
+a { color:inherit; text-decoration:none; }
+section { position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:90px 24px; }
+h2.sec { font-family:'Press Start 2P',monospace; font-size:clamp(18px,3vw,28px); color:var(--gold); margin-bottom:14px; }
+h2.sec span { color:var(--green); }
+.sub { color:var(--dim); font-size:19px; max-width:640px; margin-bottom:44px; }
+
+/* ---------- nav ---------- */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center;
+  justify-content:space-between; padding:12px 26px;
+  background:rgba(13,12,8,.88); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+}
+.nav-brand { display:flex; align-items:center; gap:12px; }
+.nav-brand img { width:38px; height:auto; image-rendering:pixelated; }
+.nav-brand .px { font-size:13px; color:var(--gold); }
+.nav-right { display:flex; align-items:center; gap:14px; }
+.icon-btn {
+  width:38px; height:38px; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--line); border-radius:6px; transition:.15s;
+}
+.icon-btn:hover { border-color:var(--gold); background:rgba(255,179,0,.08); }
+.icon-btn svg { width:18px; height:18px; fill:var(--txt); }
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; cursor:pointer;
+  font-family:'Press Start 2P',monospace; font-size:13px; padding:16px 30px;
+  border:2px solid var(--gold); color:var(--gold); border-radius:6px; background:transparent;
+  transition:.15s; text-transform:uppercase;
+}
+.btn:hover { background:var(--gold); color:#171204; box-shadow:0 0 30px rgba(255,179,0,.35); }
+.btn.solid { background:var(--gold); color:#171204; }
+.btn.solid:hover { background:var(--gold2); border-color:var(--gold2); }
+.btn.green { border-color:var(--green); color:var(--green); }
+.btn.green:hover { background:var(--green); color:#101804; box-shadow:0 0 30px rgba(139,195,74,.3); }
+.btn.sm { font-size:10px; padding:11px 18px; }
+.btn[disabled] { opacity:.45; cursor:not-allowed; }
+.btn[disabled]:hover { background:transparent; color:var(--gold); box-shadow:none; }
+
+/* ---------- hero ---------- */
+#hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-top:110px; }
+#hero canvas.logo { width:min(420px,60vw); height:auto; filter:drop-shadow(0 14px 40px rgba(0,0,0,.6)); }
+#hero h1 { font-family:'Press Start 2P',monospace; font-size:clamp(24px,5.4vw,52px); margin:34px 0 6px; line-height:1.35;
+  color:var(--gold2); text-shadow:0 0 34px rgba(255,179,0,.35), 4px 4px 0 #000; }
+#hero h1 span { color:var(--green); }
+.ticker-chip {
+  display:inline-block; margin:16px 0 8px; font-family:'Press Start 2P',monospace; font-size:15px;
+  color:#171204; background:linear-gradient(180deg,var(--gold2),var(--gold));
+  padding:10px 22px; border-radius:6px; box-shadow:0 4px 0 #6e4d00;
+}
+#hero .tag { font-size:21px; color:var(--dim); max-width:660px; margin:18px auto 0; line-height:1.5; }
+#hero .tag b { color:var(--gold2); }
+.cta-row { display:flex; gap:18px; margin-top:36px; flex-wrap:wrap; justify-content:center; }
+
+/* countdown */
+#countdown { display:flex; gap:14px; margin-top:44px; }
+#countdown .cell {
+  min-width:88px; padding:16px 10px 12px; background:var(--panel); border:1px solid var(--line); border-radius:8px;
+}
+#countdown .num { font-family:'Press Start 2P',monospace; font-size:26px; color:var(--gold2); }
+#countdown .lbl { font-size:13px; letter-spacing:3px; color:var(--dim); margin-top:8px; }
+#launch-line { margin-top:14px; font-size:15px; letter-spacing:2px; color:var(--dim); }
+#launch-line b { color:var(--green); }
+
+/* CA box */
+#ca-box {
+  margin-top:34px; display:flex; align-items:center; gap:0; border:1px solid var(--line);
+  border-radius:8px; overflow:hidden; background:var(--panel); max-width:620px; width:100%;
+}
+#ca-box .lbl { padding:14px 18px; font-family:'Press Start 2P',monospace; font-size:11px; color:var(--green); border-right:1px solid var(--line); white-space:nowrap; }
+#ca-text { flex:1; padding:14px 16px; font-family:monospace; font-size:15px; color:var(--txt); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; }
+#ca-copy { padding:14px 20px; cursor:pointer; background:rgba(255,179,0,.1); border:none; border-left:1px solid var(--line); color:var(--gold); font-family:'Press Start 2P',monospace; font-size:10px; transition:.15s; }
+#ca-copy:hover { background:var(--gold); color:#171204; }
+
+/* ---------- marquee ---------- */
+.marquee { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--bg2); overflow:hidden; position:relative; z-index:1; }
+.marquee .track { display:flex; gap:0; width:max-content; animation:scroll 26s linear infinite; }
+.marquee span { font-family:'Press Start 2P',monospace; font-size:13px; color:var(--dim); padding:16px 34px; white-space:nowrap; }
+.marquee span b { color:var(--gold); }
+@keyframes scroll { to { transform:translateX(-50%);} }
+
+/* ---------- how it works ---------- */
+.cards3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; }
+.card {
+  background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:30px 26px; transition:.18s;
+}
+.card:hover { border-color:var(--gold); transform:translateY(-4px); box-shadow:0 14px 40px rgba(0,0,0,.5); }
+.card .step { font-family:'Press Start 2P',monospace; font-size:11px; color:#171204; background:var(--gold); display:inline-block; padding:7px 12px; border-radius:4px; margin-bottom:18px; }
+.card h3 { font-family:'Press Start 2P',monospace; font-size:14px; color:var(--gold2); margin-bottom:14px; line-height:1.6; }
+.card p { color:var(--dim); font-size:17px; line-height:1.6; }
+.card p b { color:var(--txt); }
+
+/* ---------- character ---------- */
+#character .wrap { display:flex; gap:56px; align-items:center; flex-wrap:wrap; }
+#character canvas { width:min(340px,70vw); height:auto; filter:drop-shadow(0 16px 44px rgba(0,0,0,.6)); }
+#character .info { flex:1; min-width:300px; }
+.spec { display:flex; gap:14px; margin:14px 0; align-items:baseline; }
+.spec .k { font-family:'Press Start 2P',monospace; font-size:10px; color:var(--green); min-width:120px; }
+.spec .v { color:var(--txt); font-size:18px; }
+
+/* ---------- worlds ---------- */
+#worlds-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+.world-card { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel); transition:.18s; }
+.world-card:hover { transform:translateY(-4px); border-color:var(--gold); }
+.world-card .swatch { height:130px; position:relative; }
+.world-card .num { position:absolute; top:8px; left:10px; font-family:'Press Start 2P',monospace; font-size:11px; color:rgba(0,0,0,.55); }
+.world-card .boss-tag { position:absolute; bottom:8px; right:10px; font-family:'Press Start 2P',monospace; font-size:8px; color:#fff; background:rgba(0,0,0,.45); padding:5px 8px; border-radius:4px; }
+.world-card .nm { padding:14px 14px; font-family:'Press Start 2P',monospace; font-size:10px; line-height:1.7; color:var(--txt); }
+
+/* ---------- leaderboard ---------- */
+#lb-stats { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
+.lb-stat { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px 24px; }
+.lb-stat .n { font-family:'Press Start 2P',monospace; font-size:20px; color:var(--gold2); }
+.lb-stat .l { font-size:13px; letter-spacing:2px; color:var(--dim); margin-top:8px; }
+#lb-wrap { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 18px; overflow-x:auto; }
+#lb-table { width:100%; border-collapse:collapse; }
+#lb-table th { font-family:'Press Start 2P',monospace; font-size:9px; color:var(--green); text-align:left;
+               padding:14px 10px; border-bottom:1px solid var(--line); letter-spacing:1px; }
+#lb-table td { padding:12px 10px; border-bottom:1px solid #241f12; font-family:monospace; font-size:15px; color:var(--txt); }
+#lb-table tr:last-child td { border-bottom:none; }
+#lb-table tr.top3 td { color:var(--gold2); font-weight:bold; }
+#lb-table .medal { font-size:17px; }
+#lb-msg { text-align:center; color:var(--dim); font-size:16px; line-height:1.8; padding:26px 10px; display:none; }
+
+/* ---------- gold ---------- */
+#gold .panel-big {
+  border:2px solid var(--gold); border-radius:14px; padding:50px 40px; text-align:center;
+  background:radial-gradient(ellipse at top, rgba(255,179,0,.09), transparent 65%), var(--panel);
+}
+#gold .big-num { font-family:'Press Start 2P',monospace; font-size:clamp(20px,4vw,36px); color:var(--gold2); margin:10px 0 18px; }
+#gold p { color:var(--dim); max-width:680px; margin:0 auto 10px; line-height:1.7; }
+#gold p b { color:var(--gold2); }
+.flow { display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap; margin:34px 0 8px; }
+.flow .fbox { border:1px solid var(--line); background:var(--bg2); border-radius:8px; padding:16px 22px; font-family:'Press Start 2P',monospace; font-size:11px; color:var(--txt); }
+.flow .fbox.hl { border-color:var(--gold); color:var(--gold2); }
+.flow .arr { color:var(--gold); font-size:22px; }
+
+/* ---------- footer ---------- */
+footer { position:relative; z-index:1; border-top:1px solid var(--line); background:var(--bg2); padding:44px 24px; text-align:center; }
+footer .socials { display:flex; gap:16px; justify-content:center; margin:18px 0; }
+footer .fine { color:#6e6448; font-size:14px; max-width:640px; margin:14px auto 0; line-height:1.6; }
+@media (max-width:600px){ #countdown .cell{min-width:64px} #countdown .num{font-size:18px} }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#hero">
+    <img src="assets/logo.png" alt="TOXL">
+    <span class="px">TOXELWAR</span>
+  </a>
+  <div class="nav-right">
+    <a class="btn sm" href="docs.html" style="border-color:var(--line);color:var(--dim)">DOCS</a>
+    <a class="icon-btn" data-social="X" target="_blank" rel="noopener" title="X">
+      <svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8.1 9.3L24 22.8h-7.5l-5.9-7.7-6.7 7.7H.2l8.7-9.9L0 1.2h7.7l5.3 7 6-7zm-1.3 19.4h2L6.6 3.3h-2.2l13.2 17.3z"/></svg>
+    </a>
+    <a class="icon-btn" data-social="TELEGRAM" target="_blank" rel="noopener" title="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M11.9 0C5.3 0 0 5.4 0 12s5.3 12 11.9 12S23.9 18.6 23.9 12 18.5 0 11.9 0zm5.9 8.2-2 9.4c-.1.7-.5.8-1.1.5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2-.1-.3-.4-.1l-7 4.4-3-.9c-.7-.2-.7-.7.1-1l11.7-4.5c.5-.2 1 .1 1 .9z"/></svg>
+    </a>
+    <a class="icon-btn" data-social="GITHUB" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12c0-6.6-5.4-12-12-12z"/></svg>
+    </a>
+    <a class="btn sm solid" href="game.html">▶ PLAY</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <canvas id="hero3d" class="logo"></canvas>
+  <h1>TOXEL<span>WAR</span></h1>
+  <div class="ticker-chip" id="ticker-chip">$TOXL</div>
+  <p class="tag">
+    Half man. Half war machine. Roam <b>10 voxel worlds</b>, crush the warlords,
+    and stack <b>GOLD</b> — every point is swappable for <b>$TOXL</b> at launch.
+  </p>
+  <div class="cta-row">
+    <a class="btn solid" href="game.html">▶ PLAY NOW</a>
+    <a class="btn green" id="buy-btn" target="_blank" rel="noopener">BUY $TOXL</a>
+  </div>
+
+  <div id="countdown">
+    <div class="cell"><div class="num" id="cd-d">--</div><div class="lbl">DAYS</div></div>
+    <div class="cell"><div class="num" id="cd-h">--</div><div class="lbl">HRS</div></div>
+    <div class="cell"><div class="num" id="cd-m">--</div><div class="lbl">MIN</div></div>
+    <div class="cell"><div class="num" id="cd-s">--</div><div class="lbl">SEC</div></div>
+  </div>
+  <div id="launch-line">LAUNCH: <b id="launch-date-text">JUL 14 2026 — 5:00 PM UTC</b></div>
+
+  <div id="ca-box">
+    <div class="lbl">CA</div>
+    <div id="ca-text">TBA</div>
+    <button id="ca-copy">COPY</button>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee"><div class="track" id="marquee-track"></div></div>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <h2 class="sec">HOW IT <span>WORKS</span></h2>
+  <p class="sub">One mission: stack as much GOLD as you can before launch.</p>
+  <div class="cards3">
+    <div class="card">
+      <div class="step">STEP 1</div>
+      <h3>CONNECT &amp; DEPLOY</h3>
+      <p>Connect <b>Phantom</b>, Solflare, or Backpack wallet and enter the battlefield.
+         Your GOLD is tied to your wallet. <b>Guest mode</b> lets you play too — but GOLD isn't saved.
+         Build your own <b>tank-man avatar</b> in the garage: colors, helmets, accessories.</p>
+    </div>
+    <div class="card">
+      <div class="step">STEP 2</div>
+      <h3>COLLECT GOLD</h3>
+      <p>Explore <b>10 worlds</b>. Grab gold coins, destroy enemy tanks, and slay each world's
+         <b>WARLORD</b> for massive GOLD bounties. The deeper the world, the bigger the reward.</p>
+    </div>
+    <div class="card">
+      <div class="step">STEP 3</div>
+      <h3>SWAP FOR $TOXL</h3>
+      <p>At launch — <b>July 14, 2026, 5PM UTC</b> — your GOLD becomes claimable for
+         <b>$TOXL</b>. Top collectors, top bags. Simple.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHARACTER ================= -->
+<section id="character">
+  <h2 class="sec">THE <span>TANK-MAN</span></h2>
+  <p class="sub">Not your average tank. Not your average man.</p>
+  <div class="wrap">
+    <canvas id="char3d"></canvas>
+    <div class="info">
+      <div class="spec"><div class="k">HEAD</div><div class="v">Voxel soldier head — helmet included, fear not.</div></div>
+      <div class="spec"><div class="k">ARMS</div><div class="v">Two fully-functional arms. For waving at enemies before firing.</div></div>
+      <div class="spec"><div class="k">BODY + LEGS</div><div class="v">Full tank chassis with twin track pods. He doesn't walk — he rolls.</div></div>
+      <div class="spec"><div class="k">CANNON</div><div class="v">Chest-mounted main gun. Point at problem, problem goes away.</div></div>
+      <div class="spec"><div class="k">MISSION</div><div class="v">Roll across 10 worlds and collect every last GOLD coin.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORLDS ================= -->
+<section id="worlds">
+  <h2 class="sec">10 <span>WORLDS</span></h2>
+  <p class="sub">Every world has its own terrain, enemies, and WARLORD. Defeat the boss to open the portal to the next world.</p>
+  <div id="worlds-grid"></div>
+</section>
+
+<!-- ================= LEADERBOARD ================= -->
+<section id="leaderboard">
+  <h2 class="sec">TOP <span>COMMANDERS</span></h2>
+  <p class="sub">The highest GOLD collectors across all 10 worlds. More GOLD, bigger $TOXL claim at launch.</p>
+  <div id="lb-stats"></div>
+  <div id="lb-wrap">
+    <table id="lb-table"></table>
+    <div id="lb-msg"></div>
+  </div>
+  <div class="cta-row" style="justify-content:flex-start;margin-top:26px">
+    <a class="btn solid" href="game.html">▶ CLIMB THE RANKS</a>
+  </div>
+</section>
+
+<!-- ================= GOLD ================= -->
+<section id="gold">
+  <div class="panel-big">
+    <h2 class="sec" style="margin-bottom:4px">GOLD <span>→</span> $TOXL</h2>
+    <div class="big-num" id="gold-launch-date">JUL 14 2026 • 5PM UTC</div>
+    <p>GOLD is the in-game point system. Map coins, enemy tanks, and bosses all drop GOLD —
+       progress is saved per wallet.</p>
+    <p>When <b>$TOXL</b> launches, the GOLD you collected becomes swappable for <b>$TOXL</b>.
+       More GOLD, bigger claim. Simple.</p>
+    <div class="flow">
+      <div class="fbox">PLAY</div><div class="arr">→</div>
+      <div class="fbox">COLLECT GOLD</div><div class="arr">→</div>
+      <div class="fbox hl">SWAP $TOXL</div><div class="arr">→</div>
+      <div class="fbox hl">PROFIT</div>
+    </div>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn solid" href="game.html">▶ START COLLECTING</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="px" style="color:var(--gold);font-size:13px">TOXELWAR • <span id="footer-ticker">$TOXL</span></div>
+  <div class="socials">
+    <a class="icon-btn" data-social="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="#e8dcb8"><path d="M18.9 1.2h3.7l-8.1 9.3L24 22.8h-7.5l-5.9-7.7-6.7 7.7H.2l8.7-9.9L0 1.2h7.7l5.3 7 6-7zm-1.3 19.4h2L6.6 3.3h-2.2l13.2 17.3z"/></svg></a>
+    <a class="icon-btn" data-social="TELEGRAM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="#e8dcb8"><path d="M11.9 0C5.3 0 0 5.4 0 12s5.3 12 11.9 12S23.9 18.6 23.9 12 18.5 0 11.9 0zm5.9 8.2-2 9.4c-.1.7-.5.8-1.1.5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2-.1-.3-.4-.1l-7 4.4-3-.9c-.7-.2-.7-.7.1-1l11.7-4.5c.5-.2 1 .1 1 .9z"/></svg></a>
+    <a class="icon-btn" data-social="GITHUB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="#e8dcb8"><path d="M12 0C5.4 0 0 5.4 0 12c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 24 12c0-6.6-5.4-12-12-12z"/></svg></a>
+  </div>
+  <div class="fine">
+    GOLD is an in-game point system. $TOXL swap opens at launch. Nothing here is financial advice —
+    it's a war game about a man who is also a tank.
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/hero3d.js"></script>
+<script>
+(function () {
+  // ticker + links from config
+  document.getElementById('ticker-chip').textContent = CONFIG.TICKER;
+  document.getElementById('footer-ticker').textContent = CONFIG.TICKER;
+  document.querySelectorAll('[data-social]').forEach(a => {
+    a.href = CONFIG.SOCIALS[a.dataset.social] || '#';
+  });
+
+  // buy button
+  const buy = document.getElementById('buy-btn');
+  if (CONFIG.BUY_LINK) { buy.href = CONFIG.BUY_LINK; }
+  else { buy.textContent = 'BUY ' + CONFIG.TICKER + ' (SOON)'; buy.setAttribute('disabled',''); buy.removeAttribute('href'); }
+
+  // CA box
+  const caText = document.getElementById('ca-text');
+  caText.textContent = CONFIG.CA;
+  document.getElementById('ca-copy').addEventListener('click', () => {
+    if (CONFIG.CA === 'TBA') { caText.textContent = 'CA drops at launch — Jul 14'; setTimeout(()=>caText.textContent=CONFIG.CA,1600); return; }
+    navigator.clipboard.writeText(CONFIG.CA);
+    const b = document.getElementById('ca-copy'); b.textContent='COPIED!'; setTimeout(()=>b.textContent='COPY',1400);
+  });
+
+  // launch date text
+  const d = new Date(CONFIG.LAUNCH_DATE);
+  const fmt = d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'UTC',hour12:true}).toUpperCase()+' UTC';
+  document.getElementById('launch-date-text').textContent = fmt;
+  document.getElementById('gold-launch-date').textContent = fmt;
+
+  // countdown
+  function tick() {
+    const now = Date.now(), t = d.getTime() - now;
+    if (t <= 0) {
+      document.getElementById('countdown').innerHTML = '<div class="cell"><div class="num" style="font-size:18px;color:#8bc34a">WE ARE LIVE</div></div>';
+      return;
+    }
+    const s = Math.floor(t/1000);
+    document.getElementById('cd-d').textContent = String(Math.floor(s/86400)).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(Math.floor(s%86400/3600)).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s%60).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  // marquee
+  const items = ['COLLECT GOLD','<b>'+CONFIG.TICKER+'</b>','10 WORLDS','DEFEAT THE WARLORDS','SWAP AT LAUNCH','HALF MAN HALF TANK','<b>JUL 14 • 5PM UTC</b>'];
+  const track = document.getElementById('marquee-track');
+  track.innerHTML = (items.concat(items)).map(i => '<span>✦ '+i+'</span>').join('');
+
+  // leaderboard
+  (async function loadLb() {
+    const table = document.getElementById('lb-table');
+    const msg = document.getElementById('lb-msg');
+    const stats = document.getElementById('lb-stats');
+    try {
+      const r = await fetch('api/leaderboard.php?top=10').then(x => x.json());
+      if (!r.ok) throw new Error(r.error);
+      stats.innerHTML =
+        '<div class="lb-stat"><div class="n">' + r.total.toLocaleString() + '</div><div class="l">COMMANDERS PLAYED</div></div>' +
+        '<div class="lb-stat"><div class="n">' + (r.players[0] ? r.players[0].gold.toLocaleString() : '0') + '</div><div class="l">TOP GOLD</div></div>';
+      if (!r.players.length) {
+        msg.textContent = 'No commanders yet — be the first on the board!';
+        msg.style.display = 'block';
+        return;
+      }
+      const medals = ['🥇', '🥈', '🥉'];
+      table.innerHTML = '<tr><th>RANK</th><th>CALLSIGN</th><th>WALLET</th><th>GOLD</th><th>WORLD</th></tr>' +
+        r.players.map((p, i) =>
+          '<tr class="' + (i < 3 ? 'top3' : '') + '"><td>' + (i < 3 ? '<span class="medal">' + medals[i] + '</span>' : (i + 1)) +
+          '</td><td>' + p.name + '</td><td>' + p.address + '</td><td>' + p.gold.toLocaleString() +
+          '</td><td>' + p.world + '/10</td></tr>').join('');
+    } catch (e) {
+      msg.innerHTML = 'Leaderboard goes live with the game server.<br>Play now — your GOLD is already being tracked per wallet.';
+      msg.style.display = 'block';
+    }
+  })();
+
+  // worlds grid
+  const grid = document.getElementById('worlds-grid');
+  const hex = n => '#' + n.toString(16).padStart(6,'0');
+  CONFIG.WORLDS.forEach((w,i) => {
+    const c = document.createElement('div');
+    c.className = 'world-card';
+    c.innerHTML =
+      '<div class="swatch" style="background-image:url(assets/worlds/w'+(i+1)+'.jpg),linear-gradient(135deg,'+hex(w.fog)+' 0%,'+hex(w.ground)+' 55%,'+hex(w.prop)+' 100%);background-size:cover;background-position:center">' +
+        '<div class="num">'+String(i+1).padStart(2,'0')+'</div>' +
+        '<div class="boss-tag" style="background:'+hex(w.accent)+';color:#111">WARLORD</div>' +
+      '</div>' +
+      '<div class="nm">'+w.name+'</div>';
+    grid.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>

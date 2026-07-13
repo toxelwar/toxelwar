@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOCS — TOXELWAR ($TOXL)</title>
+<meta name="description" content="TOXELWAR documentation — how to play, GOLD economy, worlds, skills, items, wallets, and the $TOXL swap.">
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d0c08; --bg2:#14120b; --panel:#1a1810; --line:#3a341f;
+  --gold:#ffb300; --gold2:#ffd54f; --green:#8bc34a; --txt:#e8dcb8; --dim:#9c9070;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--txt); font-family:'Rajdhani',sans-serif; font-size:18px; }
+body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:linear-gradient(rgba(255,179,0,.03) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,179,0,.03) 1px, transparent 1px);
+  background-size:44px 44px; }
+.px { font-family:'Press Start 2P',monospace; }
+a { color:var(--gold2); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+nav { position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center;
+  justify-content:space-between; padding:12px 26px; background:rgba(13,12,8,.88);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+.nav-brand { display:flex; align-items:center; gap:12px; color:var(--gold); }
+.nav-brand img { width:38px; image-rendering:pixelated; }
+.nav-brand .px { font-size:13px; }
+.nav-right a.btn { font-family:'Press Start 2P',monospace; font-size:10px; padding:11px 18px;
+  border:2px solid var(--gold); color:var(--gold); border-radius:6px; text-decoration:none; }
+.nav-right a.btn:hover { background:var(--gold); color:#171204; }
+
+.layout { position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:120px 24px 80px;
+  display:grid; grid-template-columns:230px 1fr; gap:44px; }
+@media (max-width:800px){ .layout { grid-template-columns:1fr; } #toc { position:static; } }
+
+#toc { position:sticky; top:110px; align-self:start; background:var(--panel);
+  border:1px solid var(--line); border-radius:10px; padding:20px; }
+#toc .t { font-family:'Press Start 2P',monospace; font-size:9px; color:var(--green); letter-spacing:2px; margin-bottom:14px; }
+#toc a { display:block; color:var(--dim); font-size:15px; padding:6px 0; letter-spacing:1px; text-decoration:none; }
+#toc a:hover { color:var(--gold2); }
+
+main h1 { font-family:'Press Start 2P',monospace; font-size:clamp(20px,3.4vw,32px); color:var(--gold2);
+  line-height:1.5; margin-bottom:10px; text-shadow:3px 3px 0 #000; }
+main h1 span { color:var(--green); }
+main .lede { color:var(--dim); font-size:19px; margin-bottom:40px; }
+section { margin-bottom:48px; }
+h2 { font-family:'Press Start 2P',monospace; font-size:15px; color:var(--gold); margin-bottom:16px;
+  padding-top:16px; letter-spacing:1px; line-height:1.6; }
+h3 { font-family:'Press Start 2P',monospace; font-size:11px; color:var(--green); margin:20px 0 10px; letter-spacing:1px; }
+p, li { color:var(--txt); line-height:1.75; font-size:17px; }
+p { margin-bottom:12px; }
+ul { margin:0 0 12px 22px; }
+b { color:var(--gold2); }
+.hl { color:var(--green); font-weight:700; }
+table { width:100%; border-collapse:collapse; margin:14px 0 18px; background:var(--panel);
+  border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+th { font-family:'Press Start 2P',monospace; font-size:9px; color:var(--green); text-align:left;
+  padding:12px 14px; border-bottom:1px solid var(--line); letter-spacing:1px; }
+td { padding:11px 14px; border-bottom:1px solid #241f12; font-size:16px; }
+tr:last-child td { border-bottom:none; }
+kbd { font-family:'Press Start 2P',monospace; font-size:10px; background:var(--panel);
+  border:1px solid var(--line); border-bottom-width:3px; border-radius:5px; padding:5px 9px; color:var(--gold2); }
+.note { background:var(--panel); border-left:3px solid var(--gold); border-radius:6px; padding:14px 18px;
+  color:var(--dim); font-size:16px; margin:14px 0; }
+.note b { color:var(--gold2); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">
+    <img src="assets/logo.png" alt="TOXL">
+    <span class="px">TOXELWAR — DOCS</span>
+  </a>
+  <div class="nav-right"><a class="btn" href="game.html">▶ PLAY</a></div>
+</nav>
+
+<div class="layout">
+  <aside id="toc">
+    <div class="t">CONTENTS</div>
+    <a href="#overview">Overview</a>
+    <a href="#getting-started">Getting Started</a>
+    <a href="#controls">Controls</a>
+    <a href="#combat">Combat &amp; Skills</a>
+    <a href="#items">Items &amp; Crates</a>
+    <a href="#worlds">Worlds &amp; Warlords</a>
+    <a href="#gold">GOLD &amp; $TOXL</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#settings">Sound Settings</a>
+    <a href="#faq">FAQ</a>
+  </aside>
+
+  <main>
+    <h1>TOXEL<span>WAR</span> DOCS</h1>
+    <p class="lede">Everything you need to know before rolling into battle.</p>
+
+    <section id="overview">
+      <h2>OVERVIEW</h2>
+      <p><b>TOXELWAR</b> is a voxel tank-man adventure. You are half man, half war machine —
+      a soldier whose body and legs are a full tank chassis. Roam <b>10 worlds</b>, destroy enemy
+      tanks, defeat each world's <b>WARLORD</b>, and collect as much <b>GOLD</b> as you can.</p>
+      <p>At launch — <b>July 14, 2026, 5PM UTC</b> — your GOLD becomes swappable for the
+      <b>$TOXL</b> token. More GOLD, bigger claim.</p>
+    </section>
+
+    <section id="getting-started">
+      <h2>GETTING STARTED</h2>
+      <h3>1. CONNECT</h3>
+      <p>Open <a href="game.html">PLAY</a> and pick a login:</p>
+      <table>
+        <tr><th>MODE</th><th>GOLD SAVED?</th><th>LEADERBOARD?</th></tr>
+        <tr><td>👻 Phantom</td><td>✅ per wallet</td><td>✅</td></tr>
+        <tr><td>🔥 Solflare</td><td>✅ per wallet</td><td>✅</td></tr>
+        <tr><td>🎒 Backpack</td><td>✅ per wallet</td><td>✅</td></tr>
+        <tr><td>🎮 Guest</td><td>❌ not saved</td><td>❌</td></tr>
+      </table>
+      <div class="note"><b>Connect a wallet if you want your GOLD to count.</b> Guest mode has full
+      gameplay, but nothing is saved and nothing is claimable.</div>
+      <h3>2. BUILD YOUR TANK-MAN</h3>
+      <p>In the <b>GARAGE</b> choose a <span class="hl">callsign</span> (your name), one of
+      <span class="hl">6 tank colors</span>, <span class="hl">5 helmets</span> (Helmet, Beret, Mohawk,
+      Crown, None) and <span class="hl">6 accessories</span> (Glasses, Cigar, Backpack, Antenna,
+      Chain, None). Your avatar is saved with your wallet.</p>
+      <h3>3. DEPLOY</h3>
+      <p>Hit <b>DEPLOY ▶</b> and start collecting.</p>
+    </section>
+
+    <section id="controls">
+      <h2>CONTROLS</h2>
+      <table>
+        <tr><th>KEY</th><th>ACTION</th></tr>
+        <tr><td><kbd>W</kbd> / <kbd>S</kbd></td><td>Drive forward / reverse</td></tr>
+        <tr><td><kbd>A</kbd> / <kbd>D</kbd></td><td>Turn left / right</td></tr>
+        <tr><td><kbd>SPACE</kbd> or click</td><td>Fire main cannon</td></tr>
+        <tr><td><kbd>Q</kbd></td><td>NOVA BLAST (ultimate)</td></tr>
+      </table>
+    </section>
+
+    <section id="combat">
+      <h2>COMBAT &amp; SKILLS</h2>
+      <h3>BASIC FIRE — <kbd>SPACE</kbd></h3>
+      <p>Your cannon cycles through three patterns automatically:</p>
+      <ul>
+        <li><b>Normal shell</b> — standard shot with tracer.</li>
+        <li><b>Double tap</b> — every 3rd shot fires two quick shells.</li>
+        <li><b>MEGA SHELL</b> — every 8th shot: huge shell, <b>3× damage</b>, shockwave.</li>
+      </ul>
+      <h3>ULTIMATE — <kbd>Q</kbd> NOVA BLAST</h3>
+      <p>Two waves of <b>20 shells in all directions (360°)</b> plus a triple shockwave.
+      Perfect when a squad surrounds you. Cooldown: <b>15 seconds</b>.</p>
+      <h3>ENEMY TANKS</h3>
+      <table>
+        <tr><th>TYPE</th><th>SIZE</th><th>BEHAVIOR</th><th>GOLD</th></tr>
+        <tr><td>LIGHT</td><td>1×</td><td>fast, single shots</td><td>base</td></tr>
+        <tr><td>MEDIUM</td><td>1.4×</td><td>twin-barrel double shots</td><td>1.8×</td></tr>
+        <tr><td>BIG</td><td>2.1×</td><td>slow, heavy shells, armored</td><td>3.6×</td></tr>
+        <tr><td>WARLORD</td><td>2.8×</td><td>boss — 3-way spread, 5-way when enraged, spawns guards</td><td>bounty</td></tr>
+      </table>
+      <p>Enemies patrol in <b>tight squads of 3–5</b>. Stats scale up every world. If your armor hits
+      zero you respawn at the world entrance with full HP — GOLD is never lost.</p>
+    </section>
+
+    <section id="items">
+      <h2>ITEMS &amp; CRATES</h2>
+      <h3>📦 SUPPLY CRATES</h3>
+      <p>Wooden crates marked with a gold <b>?</b> are scattered across every world (18 per world).
+      Shoot one open to get a random drop:</p>
+      <table>
+        <tr><th>DROP</th><th>CHANCE</th><th>EFFECT</th></tr>
+        <tr><td>🪙 Gold coins ×3</td><td>45%</td><td>+30 GOLD</td></tr>
+        <tr><td>❤️ Medkit</td><td>30%</td><td>+35 armor</td></tr>
+        <tr><td>⚡ BOOSTER</td><td>25%</td><td>see below</td></tr>
+      </table>
+      <h3>⚡ BOOSTER (10 seconds)</h3>
+      <ul>
+        <li><b>+60% movement speed</b> — outrun anything.</li>
+        <li><b>Rapid fire</b> — your cannon becomes a machine gun of big shells (~3× fire rate).</li>
+        <li>Gold aura + on-screen countdown while active.</li>
+      </ul>
+      <div class="note">Drive over items to pick them up. Uncollected items despawn after ~40 seconds.</div>
+    </section>
+
+    <section id="worlds">
+      <h2>WORLDS &amp; WARLORDS</h2>
+      <p>10 worlds, each 280×280 with its own terrain and enemy garrison:
+      <b>Desert Outpost, Green Frontline, Frozen Tundra, Lava Fields, Toxic Swamp, Night Ruins,
+      Crystal Cavern, Crimson Canyon, Sky Bastion,</b> and <b>Void Citadel</b>.</p>
+      <ul>
+        <li>Follow the <span class="hl">red arrow</span> at the top of the screen to find the WARLORD.</li>
+        <li>Defeat the WARLORD → the <span class="hl">portal opens</span> → drive in to reach the next world.</li>
+        <li>Unlocked worlds stay unlocked — travel any time using the numbered dots at the bottom.</li>
+        <li>WARLORD HP and bounty scale with every world. Beat world 10's WARLORD to conquer the game.</li>
+      </ul>
+    </section>
+
+    <section id="gold">
+      <h2>GOLD &amp; $TOXL</h2>
+      <table>
+        <tr><th>SOURCE</th><th>GOLD</th></tr>
+        <tr><td>Map coin</td><td>+10</td></tr>
+        <tr><td>Enemy tank</td><td>+25 (+10 per world, ×3.6 for BIG)</td></tr>
+        <tr><td>WARLORD</td><td>+300 (+200 per world — up to +2,100)</td></tr>
+        <tr><td>Crate coins</td><td>+30</td></tr>
+      </table>
+      <p>GOLD is stored per wallet. At launch, GOLD becomes swappable for <b>$TOXL</b> —
+      the contract address and buy link will appear on the <a href="index.html">home page</a> at
+      <b>July 14, 2026, 5PM UTC</b>.</p>
+      <div class="note"><b>Disclaimer:</b> GOLD is an in-game point system. Nothing here is financial
+      advice — it's a war game about a man who is also a tank.</div>
+    </section>
+
+    <section id="leaderboard">
+      <h2>LEADERBOARD</h2>
+      <p>The <a href="index.html#leaderboard">TOP COMMANDERS</a> board ranks every wallet that has
+      played by total GOLD. Your score submits automatically while you play (wallet mode only) —
+      callsign, wallet, GOLD, and deepest world reached.</p>
+      <ul>
+        <li>In-game: press the <b>🏆 RANKS</b> button (top-right) for the live top 20.</li>
+        <li>Home page: top 10 + total commanders who have played.</li>
+        <li>Guests are not ranked — connect a wallet to claim your spot.</li>
+      </ul>
+    </section>
+
+    <section id="settings">
+      <h2>SOUND SETTINGS</h2>
+      <p>Click <b>⚙ SOUND</b> (top-left panel in game) to toggle:</p>
+      <ul>
+        <li><b>SOUND FX</b> — shots, explosions, pickups, engine hum.</li>
+        <li><b>MUSIC</b> — the battle soundtrack (loops in the background).</li>
+      </ul>
+      <p>Preferences are remembered on your device.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>DO I NEED A WALLET TO PLAY?</h3>
+      <p>No — Guest mode has full gameplay. But GOLD is only saved (and only swappable / ranked)
+      with a connected wallet.</p>
+      <h3>DOES CONNECTING COST ANYTHING?</h3>
+      <p>No. The game only reads your public address. It never asks you to sign a transaction.</p>
+      <h3>I DIED — DID I LOSE MY GOLD?</h3>
+      <p>No. You respawn at the world entrance with full armor. GOLD is never lost.</p>
+      <h3>WHEN CAN I SWAP GOLD FOR $TOXL?</h3>
+      <p>At launch: <b>July 14, 2026, 5PM UTC</b>. Watch the home page countdown and our
+      <a href="index.html">socials</a>.</p>
+      <h3>MY WALLET ISN'T DETECTED</h3>
+      <p>Install the Phantom, Solflare, or Backpack browser extension, refresh, and try again.</p>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>
