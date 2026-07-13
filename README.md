@@ -17,49 +17,6 @@ python3 -m http.server 8000
 
 > Don't open `index.html` via `file://` — wallets & fonts require HTTP.
 
-## Deploy (Hostinger / any static hosting)
-
-1. Upload the **entire contents of this folder** to `public_html/`.
-2. Done. No build process. (The leaderboard needs one extra step — see below.)
-
-## 🏆 Leaderboard Setup (PHP + MySQL — Hostinger)
-
-The leaderboard API lives in `api/leaderboard.php` and needs a MySQL database:
-
-1. hPanel → **Databases → MySQL Databases** → create a database + user (note the names).
-2. Edit **`api/config.php`** and fill in `DB_NAME`, `DB_USER`, `DB_PASS`.
-3. Done — the table is **auto-created** on the first request.
-
-Behavior:
-- Scores auto-submit while playing (wallet mode only): callsign, wallet, GOLD, deepest world.
-- GOLD/world can only go **up** per wallet (server keeps the max).
-- Home page shows the top 10 + total players; in-game **🏆 RANKS** shows the top 20.
-- **Without the database** everything still works — the leaderboard sections just show a
-  "goes live with the server" message. Local dev (`python3 -m http.server`) has no PHP, so
-  you'll always see the fallback there.
-
-## ⚙️ Launch Configuration — `js/config.js`
-
-Everything you need to change on launch day lives in **one file**: [`js/config.js`](js/config.js).
-The landing page and the game read it automatically — **no HTML editing required**.
-
-| Field | What it does | Example |
-|---|---|---|
-| `CA` | Contract address — shown in the CA box, enables the COPY button | `'7xKX...pump'` |
-| `BUY_LINK` | Buy link — the **BUY $TOXL** button activates automatically when set | `'https://pump.fun/coin/...'` |
-| `SOCIALS.X` | X/Twitter link (nav + footer icons) | `'https://x.com/toxelwar'` |
-| `SOCIALS.TELEGRAM` | Telegram link | `'https://t.me/toxelwar'` |
-| `SOCIALS.GITHUB` | GitHub link | `'https://github.com/...'` |
-| `LAUNCH_DATE` | Countdown target (ISO, UTC) | `'2026-07-14T17:00:00Z'` |
-
-**Automatic behavior:**
-- `CA: 'TBA'` → the COPY button shows a "CA drops at launch" message instead of copying.
-- `BUY_LINK: ''` → the button renders as **BUY $TOXL (SOON)** (disabled).
-- Once `LAUNCH_DATE` passes → the countdown flips to **WE ARE LIVE**.
-
-Gameplay tuning (HP, damage, squad counts, GOLD rewards, the 10 world themes) lives in the
-same file.
-
 ## File Structure
 
 ```
